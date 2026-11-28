@@ -5,7 +5,7 @@ function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents || '{}');
 
-    if (!data.name || !data.student || !data.class || !data.goal || !data.contact || data.consentAccepted !== true || data.parentRepresentativeConfirmed !== true || data.consentVersion !== '2026-10-18') {
+    if (!data.name || !data.student || !data.class || !data.goal || !data.contact || data.consentAccepted !== true || data.parentRepresentativeConfirmed !== true || data.consentVersion !== '2026-11-11') {
       return jsonResponse({ok:false,error:'Не заполнены обязательные поля'});
     }
 

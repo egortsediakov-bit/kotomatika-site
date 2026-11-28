@@ -1,3 +1,5 @@
+// УСТАРЕВШИЙ ШАБЛОН (раньше заявки шли в Google Таблицу). Рабочая функция в Яндекс Облаке другая — пишет в YDB/CRM.
+// Версия согласия должна совпадать с script.js (consentVersion).
 function response(statusCode, data, origin='*') {
   return {
     statusCode,
@@ -46,7 +48,7 @@ module.exports.handler = async function(event) {
     parentRepresentativeConfirmed: p.parentRepresentativeConfirmed === true
   };
 
-  if (!payload.name || !payload.student || !payload.class || !payload.goal || !payload.contact || !payload.consentAccepted || !payload.parentRepresentativeConfirmed || payload.consentVersion !== '2026-10-18') {
+  if (!payload.name || !payload.student || !payload.class || !payload.goal || !payload.contact || !payload.consentAccepted || !payload.parentRepresentativeConfirmed || payload.consentVersion !== '2026-11-11') {
     return response(400, {ok:false,error:'Required fields are missing'}, allowedOrigin);
   }
 
