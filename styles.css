@@ -1083,3 +1083,4 @@ form[data-booking] .consent-label{font-size:14px;line-height:1.5;color:#444}
 .article-card-more{margin-top:14px;color:var(--orange);font-weight:600}
 @media(max-width:700px){.article-body{font-size:17px}.article-lead{font-size:18px}.article-cta{display:block;padding:26px}.article-cta .btn{margin-top:18px;width:100%;white-space:normal}.article-list{grid-template-columns:1fr}.article-card{padding:24px}}
 @media(min-width:901px) and (max-width:1199px){.navbar>.btn{display:none}.nav a[href="/"]{display:none}}
+.related-articles{padding:20px 0 40px}.related-card{max-width:760px;margin-top:12px}
