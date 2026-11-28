@@ -363,8 +363,15 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Booking form: website -> Yandex Cloud Function -> YDB.
+  const pageLoadedAt = Date.now();
   document.querySelectorAll('form[data-booking]').forEach((form) => {
     let formStarted = false;
+    // Антиспам: скрытое поле-ловушка. Люди его не видят и не заполняют, простые боты — заполняют.
+    const trap = document.createElement('div');
+    trap.setAttribute('aria-hidden', 'true');
+    trap.style.cssText = 'position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden';
+    trap.innerHTML = '<label>Ваш сайт<input type="text" name="website_url" tabindex="-1" autocomplete="off"></label>';
+    form.appendChild(trap);
     const funnelPrefix = String(form.dataset.metrikaPrefix || '').trim();
     const funnelGoal = (stage) => {
       if (form.hasAttribute('data-home-booking')) return `home_form_${stage}`;
@@ -394,6 +401,17 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
 
       const notice = form.querySelector('.notice');
+      // Бот: заполнил поле-ловушку или отправил форму быстрее чем за 3 секунды после загрузки.
+      // Делаем вид, что всё отправлено, но заявку никуда не шлём.
+      const trapValue = String(form.querySelector('input[name="website_url"]')?.value || '').trim();
+      if (trapValue || Date.now() - pageLoadedAt < 3000) {
+        if (notice) {
+          notice.style.display = 'block';
+          notice.classList.remove('notice-error');
+          notice.textContent = 'Готово! Заявка отправлена. Мы свяжемся с вами по указанному контакту.';
+        }
+        return;
+      }
       const submitButton = form.querySelector('button[type="submit"]');
       const formData = new FormData(form);
 

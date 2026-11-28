@@ -30,7 +30,7 @@ def page(path,title,desc,ogtype,ld,body,depth):
 {header}
 <main>{body}</main>
 {footer}
-<script src="{up}script.js?v=20261118b"></script>
+<script src="{up}script.js?v=20261128"></script>
 </body></html>
 '''
     os.makedirs(path,exist_ok=True)

@@ -19,7 +19,11 @@
     waitForAnalytics: false, // true — ждать ответа на баннер аналитики, чтобы окна не накладывались
     hideAfterCloseDays: 14,
     hideAfterClickDays: 60,
-    skipPaths: ['/booking', '/privacy', '/consent', '/terms', '/analytics-consent', '/404', '/diagnostic', '/thanks']
+    skipPaths: ['/booking', '/privacy', '/consent', '/terms', '/analytics-consent', '/404', '/diagnostic', '/thanks', '/articles', '/pd-order', '/refund', '/documents'],
+    // На телефоне окно не должно мешать чтению: показываем только после 25 секунд И прокрутки 60%.
+    mobileMaxWidth: 700,
+    mobileDelayMs: 25000,
+    mobileScrollPercent: 60
   };
 
   // Корень сайта берём по расположению самого скрипта: так окно работает и при запуске
@@ -224,18 +228,22 @@
     if (skipPage()) { debug('страница в списке исключений: ' + pagePath()); return; }
     if (hiddenNow()) { debug('окно скрыто до ' + new Date(parseInt(store('get', CONFIG.key), 10)).toLocaleString() + ' (ключ ' + CONFIG.key + ' в localStorage)'); return; }
 
+    var mobile = false;
+    try { mobile = window.matchMedia('(max-width: ' + CONFIG.mobileMaxWidth + 'px)').matches; } catch (_) {}
+    var delayMs = mobile ? CONFIG.mobileDelayMs : CONFIG.delayMs;
+    var scrollNeed = mobile ? CONFIG.mobileScrollPercent : CONFIG.scrollPercent;
     var timeUp = false, scrolled = false;
     function tryShow() {
       if (shown) return;
-      if (!(timeUp || scrolled)) return;
+      if (mobile ? !(timeUp && scrolled) : !(timeUp || scrolled)) return;
       if (!analyticsDecided()) return;   // сначала даём ответить на баннер аналитики
       show();
     }
-    setTimeout(function () { timeUp = true; tryShow(); }, CONFIG.delayMs);
+    setTimeout(function () { timeUp = true; tryShow(); }, delayMs);
     window.addEventListener('scroll', function () {
       var h = document.documentElement;
       var pct = (h.scrollTop + window.innerHeight) / Math.max(1, h.scrollHeight) * 100;
-      if (pct >= CONFIG.scrollPercent) { scrolled = true; tryShow(); }
+      if (pct >= scrollNeed) { scrolled = true; tryShow(); }
     }, {passive: true});
     // Если баннер аналитики закрыли позже — проверяем раз в секунду, но не дольше 3 минут.
     var n = 0, t = setInterval(function () {
