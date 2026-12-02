@@ -23,14 +23,14 @@ def page(path,title,desc,ogtype,ld,body,depth):
 <meta content="{title}" property="og:title"/><meta content="{desc}" property="og:description"/>
 <meta content="{url}" property="og:url"/><meta content="https://kotomatika.ru/assets/og-image.jpg" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/><meta content="{title}" name="twitter:title"/><meta content="{desc}" name="twitter:description"/><meta content="https://kotomatika.ru/assets/og-image.jpg" name="twitter:image"/>
-<link href="{up}styles.css?v=20261128b" rel="stylesheet"/>
+<link href="{up}styles.css?v=20261202" rel="stylesheet"/>
 {''.join(f'<script type="application/ld+json">{x}</script>' for x in ld)}</head><body>
 
 {decor}
 {header}
 <main>{body}</main>
 {footer}
-<script src="{up}script.js?v=20261128"></script>
+<script src="{up}script.js?v=20261202"></script>
 </body></html>
 '''
     os.makedirs(path,exist_ok=True)

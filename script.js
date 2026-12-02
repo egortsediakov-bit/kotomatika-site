@@ -22,6 +22,42 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Clicks on phone, Telegram and e-mail links -> Metrika goals (one delegated listener for all pages).
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest && event.target.closest('a[href]');
+    if (!link || link.hasAttribute('data-metrika-goal')) return;
+    const href = link.getAttribute('href') || '';
+    let goal = '';
+    if (href.startsWith('tel:')) goal = 'phone_click';
+    else if (/^https?:\/\/(t\.me|telegram\.me)\//i.test(href)) goal = 'telegram_click';
+    else if (href.startsWith('mailto:')) goal = 'email_click';
+    if (goal) trackMetrikaGoal(goal, {path: window.location.pathname, href});
+  }, true);
+
+  // Floating "write in Telegram" button on every page except the thanks page.
+  if (!/^\/thanks\/?/.test(window.location.pathname) && !document.querySelector('.tg-float')) {
+    const tg = document.createElement('a');
+    tg.className = 'tg-float';
+    tg.href = 'https://t.me/kotomatica100';
+    tg.target = '_blank';
+    tg.rel = 'noopener';
+    tg.setAttribute('data-metrika-goal', 'telegram_float_click');
+    tg.setAttribute('aria-label', 'Написать в Telegram');
+    tg.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26"><path fill="currentColor" d="M21.94 4.3a1.1 1.1 0 0 0-1.5-1.24L2.9 10.04c-.98.39-.97 1.78.02 2.15l4.3 1.6 1.66 5.2c.2.64 1 .84 1.48.38l2.43-2.33 4.4 3.24c.6.44 1.45.11 1.6-.62L21.94 4.3ZM9.8 14.04l7.86-6.94-6.06 7.9-.24 2.9-1.56-3.86Z"/></svg><span>Написать в Telegram</span>';
+    tg.addEventListener('click', () => trackMetrikaGoal('telegram_float_click', {path: window.location.pathname}));
+    document.body.appendChild(tg);
+  }
+
+  // ?goal=gaps|oge|ege|olymp in the URL preselects the goal in the booking form (links from the quiz and articles).
+  try {
+    const wantedGoal = {gaps: 'Закрыть пробелы', oge: 'ОГЭ', ege: 'ЕГЭ', olymp: 'Олимпиадная математика', school: 'Школьная математика'}[new URLSearchParams(window.location.search).get('goal') || ''];
+    const goalSelect = wantedGoal && document.querySelector('form[data-booking] select[name="goal"]');
+    if (goalSelect) {
+      const option = [...goalSelect.options].find((item) => (item.value || item.textContent.trim()) === wantedGoal);
+      if (option) setTimeout(() => { goalSelect.value = option.value || option.textContent.trim(); goalSelect.dispatchEvent(new Event('change', {bubbles: true})); }, 0);
+    }
+  } catch (_) {}
+
   // Cards and CTA buttons can preselect a goal in the nearest conversion form.
   document.querySelectorAll('[data-goal-value]').forEach((element) => {
     element.addEventListener('click', () => {
