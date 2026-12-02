@@ -17,6 +17,7 @@ Q=["Оценки по математике стали ниже, чем рань�
 "Был ли недавно перерыв в занятиях: болезнь, смена учителя, переход в другую школу?"]
 qs=''.join(f'''<fieldset class="quiz-q" data-q="{i}"><legend><span class="quiz-num">{i+1}</span>{q}</legend><div class="quiz-opts">
 <label><input type="radio" name="q{i}" value="2"><span>Да</span></label><label><input type="radio" name="q{i}" value="1"><span>Отчасти</span></label><label><input type="radio" name="q{i}" value="0"><span>Нет</span></label></div></fieldset>''' for i,q in enumerate(Q))
+qs=qs.replace('name="q9" value="1"><span>Отчасти</span>','name="q9" value="1"><span>Давно</span>')
 TITLE='Тест для родителей: есть ли у ребёнка пробелы по математике | Котоматика'
 DESC='Бесплатный тест для родителей из 10 вопросов: за 2 минуты узнайте, есть ли у ребёнка пробелы по математике, и что делать дальше.'
 url='https://kotomatika.ru/diagnostic/'
