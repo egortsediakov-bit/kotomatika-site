@@ -30,6 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let goal = '';
     if (href.startsWith('tel:')) goal = 'phone_click';
     else if (/^https?:\/\/(t\.me|telegram\.me)\//i.test(href)) goal = 'telegram_click';
+    else if (/^https?:\/\/(www\.)?max\.ru\//i.test(href)) goal = 'max_click';
     else if (href.startsWith('mailto:')) goal = 'email_click';
     if (goal) trackMetrikaGoal(goal, {path: window.location.pathname, href});
   }, true);
@@ -46,6 +47,15 @@ document.addEventListener('DOMContentLoaded', () => {
     tg.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" width="26" height="26"><path fill="currentColor" d="M21.94 4.3a1.1 1.1 0 0 0-1.5-1.24L2.9 10.04c-.98.39-.97 1.78.02 2.15l4.3 1.6 1.66 5.2c.2.64 1 .84 1.48.38l2.43-2.33 4.4 3.24c.6.44 1.45.11 1.6-.62L21.94 4.3ZM9.8 14.04l7.86-6.94-6.06 7.9-.24 2.9-1.56-3.86Z"/></svg><span>Написать в Telegram</span>';
     tg.addEventListener('click', () => trackMetrikaGoal('telegram_float_click', {path: window.location.pathname}));
     document.body.appendChild(tg);
+    const mx = document.createElement('a');
+    mx.className = 'max-float';
+    mx.href = 'https://max.ru/u/f9LHodD0cOJ88y7qnDPJzXtt57Pxg24VzxlMPpE4N-GkS7E8Y8X3p_A-Mls';
+    mx.target = '_blank';
+    mx.rel = 'noopener';
+    mx.setAttribute('aria-label', 'Написать в MAX');
+    mx.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24"><path fill="currentColor" d="M12 2.5c-5.3 0-9.5 4-9.5 9.1 0 2.2.8 4.2 2.1 5.8L4 21.3c-.1.4.3.8.7.6l3.6-1.4c1.1.4 2.4.7 3.7.7 5.3 0 9.5-4 9.5-9.1S17.3 2.5 12 2.5Zm0 4.2a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Z"/></svg><span>Написать в MAX</span>';
+    mx.addEventListener('click', () => trackMetrikaGoal('max_float_click', {path: window.location.pathname}));
+    document.body.appendChild(mx);
   }
 
   // ?goal=gaps|oge|ege|olymp in the URL preselects the goal in the booking form (links from the quiz and articles).
