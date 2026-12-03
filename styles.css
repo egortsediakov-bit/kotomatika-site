@@ -1146,3 +1146,9 @@ body:has(.pd-cookie[role=dialog]) .chat-float{display:none}
 .faq-q:hover span{background:var(--orange);color:#fff}
 @media(max-width:600px){.home-pills span{font-size:12px;padding:7px 11px}.btn{font-size:14px}}
 .home-price small{font:500 15px 'Onest',Arial,sans-serif;color:#7a726b}
+
+/* №8: math decoration only in the first screen; below it the page stays clean */
+body{background-repeat:repeat-x!important;background-position:0 0!important}
+section:not(.home-hero):not(.hero):not(.hero-small):not(.landing-hero):not(.reviews-hero)::before,
+section:not(.home-hero):not(.hero):not(.hero-small):not(.landing-hero):not(.reviews-hero)::after,
+.section:not(.hero):not(.hero-small):before{display:none!important}
