@@ -50,7 +50,7 @@ html=f'''<!DOCTYPE html>
 </form>
 <div class="quiz-result" id="quizResult" hidden tabindex="-1">
 <div class="eyebrow" id="qrEyebrow"></div><h2 id="qrTitle"></h2><p id="qrText"></p><ul class="article-tips" id="qrTips"></ul>
-<aside class="article-cta"><div><div class="eyebrow">Бесплатный пробный урок</div><h2>Проверим точно</h2><p>Тест показывает только признаки. На бесплатном уроке преподаватель проверит темы прошлых лет и скажет, где именно пробел.</p></div><a class="btn primary" href="/booking/?goal=gaps" data-metrika-goal="quiz_cta_booking">Записаться на пробный урок</a></aside>
+<aside class="article-cta"><div><div class="eyebrow">Бесплатный пробный урок</div><h2>Проверим точно</h2><p>Тест показывает только признаки. На бесплатном уроке преподаватель проверит темы прошлых лет и скажет, где именно пробел.</p></div><a class="btn primary" href="/booking/?goal=gaps" data-metrika-goal="quiz_cta_booking">Записаться на бесплатный пробный урок</a></aside>
 <p class="article-back"><a href="/articles/rebenok-ne-ponimaet-matematiku/">Как самому найти пробел — читать статью →</a> &nbsp; <button class="quiz-reset" type="button" id="quizReset">Пройти ещё раз</button></p>
 </div>
 </div></section>
