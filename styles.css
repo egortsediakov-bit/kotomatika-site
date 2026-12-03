@@ -1152,3 +1152,8 @@ body{background-repeat:repeat-x!important;background-position:0 0!important}
 section:not(.home-hero):not(.hero):not(.hero-small):not(.landing-hero):not(.reviews-hero)::before,
 section:not(.home-hero):not(.hero):not(.hero-small):not(.landing-hero):not(.reviews-hero)::after,
 .section:not(.hero):not(.hero-small):before{display:none!important}
+
+.thanks-cat{display:block;width:200px;height:200px;margin:0 0 10px -8px;animation:thanksCat .6s ease-out both}
+@keyframes thanksCat{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
+@media(max-width:600px){.thanks-cat{width:150px;height:150px}}
+@media (prefers-reduced-motion:reduce){.thanks-cat{animation:none}}
