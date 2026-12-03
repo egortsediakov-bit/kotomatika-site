@@ -1146,3 +1146,14 @@ body:has(.pd-cookie[role=dialog]) .chat-float{display:none}
 .faq-q:hover span{background:var(--orange);color:#fff}
 @media(max-width:600px){.home-pills span{font-size:12px;padding:7px 11px}.btn{font-size:14px}}
 .home-price small{font:500 15px 'Onest',Arial,sans-serif;color:#7a726b}
+
+/* review screenshots */
+.home-result-shot{display:flex;flex-direction:column;gap:14px;min-height:0}
+.home-result-img{display:block;border-radius:18px;overflow:hidden;background:#111;max-height:300px}
+.home-result-img img{display:block;width:100%;height:auto;max-height:300px;object-fit:cover;object-position:top}
+.home-result-shot p{margin:0;font-size:15px;color:#555}
+.review-shots{columns:3 300px;column-gap:18px}
+.review-shot{break-inside:avoid;margin:0 0 18px;background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:22px;padding:12px}
+.review-shot img{display:block;width:100%;height:auto;border-radius:14px}
+.review-shot figcaption{padding:10px 4px 2px;font-size:14px;color:#666}
+@media(max-width:900px){.home-results-grid{grid-template-columns:1fr}}
