@@ -670,7 +670,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clearTimeout(timer);
         if (submitButton) {
           submitButton.disabled = false;
-          submitButton.textContent = submitButton.dataset.originalText || 'Записаться на бесплатный пробный урок';
+          submitButton.textContent = submitButton.dataset.originalText || 'Записаться на бесплатный урок';
         }
       }
     });
