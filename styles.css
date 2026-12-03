@@ -1203,3 +1203,7 @@ section:not(.home-hero):not(.hero):not(.hero-small):not(.landing-hero):not(.revi
 @media(min-width:1051px){.home-hero-copy h1{font-size:clamp(46px,5vw,70px)}}
 @media(min-width:1051px){.home-hero-copy h1{font-size:clamp(44px,4.6vw,62px)}}
 @media(min-width:901px) and (max-width:1439px){.navbar>.btn{display:inline-flex!important}.navbar>.btn .cta-long{display:none}}
+
+/* header CTA back to "Подобрать преподавателя"; hero buttons side by side */
+@media(min-width:901px) and (max-width:1199px){.navbar>.btn{display:inline-flex!important}}
+@media(min-width:601px){.home-hero-copy .actions{display:flex;flex-wrap:nowrap;gap:12px}.home-hero-copy .actions .btn{flex:0 1 auto;white-space:nowrap;padding:0 18px;font-size:14px}}
