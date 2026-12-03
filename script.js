@@ -355,7 +355,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const contact = form.querySelector('input[name="contact"]');
     const contactWrap = contact?.closest('div');
     if (!contactWrap || form.querySelector('.km-messenger')) return;
-    const options = ['Telegram', 'MAX', 'WhatsApp', 'Телефон'];
+    const options = ['Telegram', 'MAX', 'WhatsApp', 'Звонок'];
     const wrap = document.createElement('div');
     wrap.className = 'full km-messenger';
     wrap.innerHTML = '<label class="km-when-label">Где удобнее связаться?</label>' +
@@ -368,7 +368,7 @@ document.addEventListener('DOMContentLoaded', () => {
       group.querySelectorAll('.km-chip').forEach((item) => item.setAttribute('aria-checked', item.textContent === hidden.value ? 'true' : 'false'));
       const tg = hidden.value === 'Telegram';
       if (hidden.value) {
-        if (contactLabel) contactLabel.textContent = tg ? 'Telegram или телефон' : 'Номер телефона';
+        if (contactLabel) contactLabel.textContent = tg ? 'Телефон или ник в Telegram' : 'Номер телефона';
         contact.placeholder = tg ? '@username или +7 999 123-45-67' : '+7 999 123-45-67';
       }
     };
@@ -553,7 +553,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (!contactResult.ok) return showError(contactResult.error, form.querySelector('input[name="contact"]'));
       if (messengerValue && messengerValue !== 'Telegram' && !/^\+?\d/.test(contactResult.value)) {
-        return showError('Для ' + (messengerValue === 'Телефон' ? 'звонка' : messengerValue) + ' нужен номер телефона.', form.querySelector('input[name="contact"]'));
+        return showError('Для ' + (messengerValue === 'Звонок' ? 'звонка' : messengerValue) + ' нужен номер телефона.', form.querySelector('input[name="contact"]'));
       }
 
       const consentBox = form.querySelector('input[name="consent"]');
