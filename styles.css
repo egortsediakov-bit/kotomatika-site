@@ -1157,3 +1157,9 @@ section:not(.home-hero):not(.hero):not(.hero-small):not(.landing-hero):not(.revi
 @keyframes thanksCat{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
 @media(max-width:600px){.thanks-cat{width:150px;height:150px}}
 @media (prefers-reduced-motion:reduce){.thanks-cat{animation:none}}
+
+/* Messenger links in the footer (instead of floating buttons) */
+.footer-msgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.footer .footer-msg{display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 13px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#ddd;font:500 13px 'Onest',Arial,sans-serif;transition:border-color .2s,color .2s,background .2s}
+.footer .footer-msg:hover{border-color:var(--orange);color:#fff;background:rgba(237,89,26,.12)}
+.footer-msg svg{flex:none}
