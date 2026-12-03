@@ -1214,3 +1214,12 @@ section:not(.home-hero):not(.hero):not(.hero-small):not(.landing-hero):not(.revi
 .cta .btn:hover{background:#111;color:#fff;border-color:#111;transform:translateY(-2px)}
 @media(max-width:900px){.cta{grid-template-columns:1fr;gap:26px;padding:40px 32px}.cta .btn{justify-self:start}}
 @media(max-width:600px){.cta{padding:30px 22px;border-radius:26px}.cta .btn{width:100%;white-space:normal;text-align:center}}
+
+/* Mascot in the first screen */
+.home-hero-side{position:relative}
+.home-hero-cat{position:absolute;z-index:3;width:112px;height:auto;right:-6px;top:-58px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.18));transform-origin:50% 90%;animation:heroCatIn .7s .2s ease-out both}
+@keyframes heroCatIn{from{opacity:0;transform:translateY(18px) rotate(-6deg)}to{opacity:1;transform:none}}
+.home-hero-team-head{padding-right:96px}
+@media(max-width:1050px){.home-hero-cat{right:18px;top:-96px;width:100px}.home-hero-side{margin-top:40px}.home-hero-team-head{padding-right:0}}
+@media(max-width:600px){.home-hero-cat{width:84px;top:-84px;right:8px}.home-hero-side{margin-top:56px}}
+@media (prefers-reduced-motion:reduce){.home-hero-cat{animation:none}}
