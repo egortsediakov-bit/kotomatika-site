@@ -322,12 +322,37 @@ document.addEventListener('DOMContentLoaded', () => {
     if (anchor) anchor.before(wrap); else contactField.after(wrap);
   };
 
+  // Shorter form: no student name (asked on the call), comment hidden behind a link.
+  // The server still receives the same fields: student is sent as 'Не указано'.
+  const shortenForm = (form) => {
+    const student = form.querySelector('input[name="student"]');
+    const studentWrap = student?.closest('div');
+    const nameWrap = form.querySelector('input[name="name"]')?.closest('div');
+    if (studentWrap) studentWrap.remove();
+    if (nameWrap) nameWrap.classList.add('full');
+    const comment = form.querySelector('textarea[name="comment"]');
+    const commentWrap = comment?.closest('div');
+    if (commentWrap && !form.querySelector('.km-comment-toggle')) {
+      commentWrap.hidden = true;
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'km-comment-toggle full';
+      toggle.textContent = '+ Добавить комментарий';
+      toggle.addEventListener('click', () => {
+        commentWrap.hidden = false;
+        toggle.remove();
+        try { comment.focus(); } catch (_) {}
+      });
+      commentWrap.before(toggle);
+    }
+  };
+
   const addNextStepNote = (form) => {
     const button = form.querySelector('button[type="submit"]');
     if (!button || form.querySelector('.km-form-next')) return;
     const note = document.createElement('p');
     note.className = 'km-form-next';
-    note.textContent = 'Мы свяжемся с вами по указанному контакту, чтобы согласовать время первого урока. Это бесплатно и без обязательной покупки.';
+    note.textContent = 'Напишем или позвоним, чтобы договориться о времени урока. Это бесплатно.';
     button.after(note);
   };
 
@@ -336,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const goalSelect = form.querySelector('select[name="goal"]');
     if (classSelect) makeChoiceChips(classSelect, {numeric: true});
     if (goalSelect) makeChoiceChips(goalSelect);
-    addContactTimeChips(form);
+    shortenForm(form);
     addNextStepNote(form);
   });
 
@@ -468,7 +493,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const chipsOf = (name) => form.querySelector(`select[name="${name}"]`)?.parentElement.querySelector('.km-chips');
 
       const parentNameResult = validatePersonName(formData.get('name'), 'Имя родителя');
-      const studentNameResult = validatePersonName(formData.get('student'), 'Имя ученика');
+      const studentNameResult = form.querySelector('input[name="student"]')
+        ? validatePersonName(formData.get('student'), 'Имя ученика')
+        : {ok: true, value: 'Не указано'};
       const classValue = String(formData.get('class') || '').trim();
       const goalValue = String(formData.get('goal') || '').trim();
       const contactResult = normalizeLeadContact(formData.get('contact'));
