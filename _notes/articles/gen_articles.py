@@ -71,7 +71,7 @@ for a in ARTS:
 <section class="section article-section"><div class="container article-narrow"><article class="article-body">
 {body}
 </article>
-<aside class="article-cta"><div><div class="eyebrow">Бесплатный пробный урок</div><h2>{a['cta'][0]}</h2><p>{a['cta'][1]}</p></div><a class="btn primary" href="/booking/" data-metrika-goal="article_cta">Записаться на пробный урок</a></aside>
+<aside class="article-cta"><div><div class="eyebrow">Бесплатный пробный урок</div><h2>{a['cta'][0]}</h2><p>{a['cta'][1]}</p></div><a class="btn primary" href="/booking/" data-metrika-goal="article_cta">Записаться на бесплатный пробный урок</a></aside>
 <p class="article-back"><a href="/articles/">← Все статьи</a></p>
 </div></section>"""
     page(SLUG,a['title']+' | Котоматика',a['desc'],'article',[ORG,ld,crumbs([("Главная","https://kotomatika.ru/"),("Статьи","https://kotomatika.ru/articles/"),(a['title'],"https://kotomatika.ru/"+SLUG)])],art,2)
