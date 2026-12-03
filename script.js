@@ -329,6 +329,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const studentWrap = student?.closest('div');
     const nameWrap = form.querySelector('input[name="name"]')?.closest('div');
     if (studentWrap) studentWrap.remove();
+    const classWrap = form.querySelector('select[name="class"]')?.closest('div');
+    if (classWrap) classWrap.remove();
     if (nameWrap) nameWrap.classList.add('full');
     const comment = form.querySelector('textarea[name="comment"]');
     const commentWrap = comment?.closest('div');
@@ -347,6 +349,43 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
+  // "Where is it convenient to contact you?" — required single choice.
+  // The choice is appended to the lead comment, so the server and CRM need no changes.
+  const addMessengerChips = (form) => {
+    const contact = form.querySelector('input[name="contact"]');
+    const contactWrap = contact?.closest('div');
+    if (!contactWrap || form.querySelector('.km-messenger')) return;
+    const options = ['Telegram', 'MAX', 'WhatsApp', 'Телефон'];
+    const wrap = document.createElement('div');
+    wrap.className = 'full km-messenger';
+    wrap.innerHTML = '<label class="km-when-label">Где удобнее связаться?</label>' +
+      '<div class="km-chips" role="radiogroup" aria-label="Где удобнее связаться"></div>' +
+      '<input type="hidden" name="messenger" value="">';
+    const group = wrap.querySelector('.km-chips');
+    const hidden = wrap.querySelector('input');
+    const contactLabel = contactWrap.querySelector('label');
+    const sync = () => {
+      group.querySelectorAll('.km-chip').forEach((item) => item.setAttribute('aria-checked', item.textContent === hidden.value ? 'true' : 'false'));
+      const tg = hidden.value === 'Telegram';
+      if (hidden.value) {
+        if (contactLabel) contactLabel.textContent = tg ? 'Telegram или телефон' : 'Номер телефона';
+        contact.placeholder = tg ? '@username или +7 999 123-45-67' : '+7 999 123-45-67';
+      }
+    };
+    options.forEach((text) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'km-chip';
+      chip.setAttribute('role', 'radio');
+      chip.setAttribute('aria-checked', 'false');
+      chip.textContent = text;
+      chip.addEventListener('click', () => { hidden.value = text; group.classList.remove('is-invalid'); sync(); });
+      group.appendChild(chip);
+    });
+    contactWrap.classList.add('full');
+    contactWrap.before(wrap);
+  };
+
   const addNextStepNote = (form) => {
     const button = form.querySelector('button[type="submit"]');
     if (!button || form.querySelector('.km-form-next')) return;
@@ -362,6 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (classSelect) makeChoiceChips(classSelect, {numeric: true});
     if (goalSelect) makeChoiceChips(goalSelect);
     shortenForm(form);
+    addMessengerChips(form);
     addNextStepNote(form);
   });
 
@@ -496,7 +536,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const studentNameResult = form.querySelector('input[name="student"]')
         ? validatePersonName(formData.get('student'), 'Имя ученика')
         : {ok: true, value: 'Не указано'};
-      const classValue = String(formData.get('class') || '').trim();
+      const classValue = form.querySelector('[name="class"]')
+        ? String(formData.get('class') || '').trim()
+        : 'Не указан';
+      const messengerValue = String(formData.get('messenger') || '').trim();
       const goalValue = String(formData.get('goal') || '').trim();
       const contactResult = normalizeLeadContact(formData.get('contact'));
 
@@ -504,7 +547,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!studentNameResult.ok) return showError(studentNameResult.error, form.querySelector('input[name="student"]'));
       if (!classValue) return showError('Выберите класс ученика.', chipsOf('class') || form.querySelector('[name="class"]'));
       if (!goalValue) return showError('Выберите, что нужно: направление занятий.', chipsOf('goal') || form.querySelector('[name="goal"]'));
+      if (form.querySelector('.km-messenger') && !messengerValue) {
+        form.querySelector('.km-messenger .km-chips')?.classList.add('is-invalid');
+        return showError('Выберите, где вам удобнее связаться.', form.querySelector('.km-messenger .km-chips'));
+      }
       if (!contactResult.ok) return showError(contactResult.error, form.querySelector('input[name="contact"]'));
+      if (messengerValue && messengerValue !== 'Telegram' && !/^\+?\d/.test(contactResult.value)) {
+        return showError('Для ' + (messengerValue === 'Телефон' ? 'звонка' : messengerValue) + ' нужен номер телефона.', form.querySelector('input[name="contact"]'));
+      }
 
       const consentBox = form.querySelector('input[name="consent"]');
       if (!consentBox?.checked) {
@@ -531,9 +581,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const contactTime = String(formData.get('contact_time') || '').trim();
       const baseComment = String(formData.get('comment') || '').trim();
-      const composedComment = contactTime
+      let composedComment = contactTime
         ? (baseComment ? baseComment + ' | ' : '') + 'Удобное время связи: ' + contactTime.toLowerCase()
         : baseComment;
+      if (messengerValue) composedComment = (composedComment ? composedComment + ' | ' : '') + 'Связаться: ' + messengerValue;
 
       const payload = {
         name: parentNameResult.value,
@@ -616,7 +667,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         form.reset();
         form.querySelectorAll('select').forEach((select) => select.dispatchEvent(new Event('change', {bubbles: true})));
-        form.querySelectorAll('.km-when .km-chip').forEach((chip) => chip.setAttribute('aria-checked', 'false'));
+        form.querySelectorAll('.km-when .km-chip, .km-messenger .km-chip').forEach((chip) => chip.setAttribute('aria-checked', 'false'));
+        const mHidden = form.querySelector('input[name="messenger"]'); if (mHidden) mHidden.value = '';
 
         // A short pause lets the Metrika goals leave the page, then the thank-you page opens.
         setTimeout(() => { window.location.assign(new URL('thanks/', KM_SCRIPT_BASE).href); }, 600);
