@@ -1163,3 +1163,42 @@ section:not(.home-hero):not(.hero):not(.hero-small):not(.landing-hero):not(.revi
 .footer .footer-msg{display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 13px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:#ddd;font:500 13px 'Onest',Arial,sans-serif;transition:border-color .2s,color .2s,background .2s}
 .footer .footer-msg:hover{border-color:var(--orange);color:#fff;background:rgba(237,89,26,.12)}
 .footer-msg svg{flex:none}
+
+/* ===== Review 2 (Dec 2026) ===== */
+/* 1: readable desktop menu */
+@media (min-width:901px){.nav a{font:500 13px 'Onest',Arial,sans-serif;color:#222;letter-spacing:0}.nav{gap:16px}}
+@media (min-width:1180px){.nav a{font-size:14px}.nav{gap:20px}}
+@media (min-width:901px) and (max-width:1179px){.navbar>.btn{font-size:13px;padding-left:14px;padding-right:14px}}
+/* 3: calmer hero heading tracking */
+.home-hero-copy h1{letter-spacing:-.025em;max-width:none}
+/* 4: hero facts as plain text, the free lesson highlighted */
+.home-pills{gap:8px 20px}
+.home-pills span{background:none!important;border:0!important;padding:0!important;font:500 15px 'Onest',Arial,sans-serif!important;color:#444}
+.home-pills span:before{content:"✓";margin-right:7px;color:var(--orange);font-weight:700}
+.home-pills .home-pill-free{color:var(--orange);font-weight:700!important}
+/* 5: microcopy readable */
+.home-microcopy{font-size:15px;color:#555}
+/* 8: bigger mascots */
+.home-help-item{grid-template-columns:96px minmax(0,1fr) 30px}
+.home-help-icon{width:96px;height:96px}
+@media(max-width:820px){.home-help-item{grid-template-columns:80px minmax(0,1fr) 28px}.home-help-icon{width:80px;height:80px}}
+@media(max-width:520px){.home-help-item{grid-template-columns:68px minmax(0,1fr) 24px}.home-help-icon{width:68px;height:68px}}
+/* 9: warm graphite instead of pure black, sticky intro */
+.section.dark{background:#1f1c1a}
+@media(min-width:901px){.home-how-grid>div:first-child{position:sticky;top:110px}}
+/* 12: recommended tariff */
+.home-price-card{position:relative}
+.home-price-featured{border:2px solid var(--orange)!important;box-shadow:0 18px 44px rgba(237,89,26,.14)}
+.home-price-badge{position:absolute;top:-13px;left:30px;background:var(--orange);color:#fff;font:700 12px 'Onest',Arial,sans-serif;padding:6px 12px;border-radius:999px}
+/* 13: classes 1–11 in one row */
+.km-chips--num{grid-template-columns:repeat(11,minmax(0,1fr));gap:6px}
+.km-chips--num .km-chip{min-height:42px;padding:0;font-size:14px}
+@media(max-width:520px){.km-chips--num{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* 14: FAQ aligned with the rest, stronger toggles */
+.home-faq{margin:0;max-width:980px}
+.faq-q span{width:34px;height:34px;font-size:20px;background:#ffe1d2;color:#d94c12}
+
+@media(min-width:901px) and (max-width:1199px){.navbar>.btn{display:inline-flex!important}.navbar>.btn .cta-long{display:none}.nav{gap:13px}.nav a{font-size:13px}}
+.home-microcopy{font-size:15px!important;color:#555!important}
+@media(min-width:1051px){.home-hero-copy h1{font-size:clamp(46px,5vw,70px)}}
+@media(min-width:1051px){.home-hero-copy h1{font-size:clamp(44px,4.6vw,62px)}}
