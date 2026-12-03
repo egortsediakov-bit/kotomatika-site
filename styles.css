@@ -1204,3 +1204,13 @@ section:not(.home-hero):not(.hero):not(.hero-small):not(.landing-hero):not(.revi
 /* header CTA back to "Подобрать преподавателя"; hero buttons side by side */
 @media(min-width:901px) and (max-width:1199px){.navbar>.btn{display:inline-flex!important}}
 @media(min-width:601px){.home-hero-copy .actions{display:flex;flex-wrap:nowrap;gap:12px}.home-hero-copy .actions .btn{flex:0 1 auto;white-space:nowrap;padding:0 18px;font-size:14px}}
+
+/* Orange CTA block: tidy layout, one-line white button */
+.cta{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:40px;padding:56px 60px;background:var(--orange)}
+.cta .eyebrow{color:rgba(255,255,255,.85)}
+.cta h2{margin-bottom:14px;font-size:clamp(28px,3.2vw,44px);max-width:760px}
+.cta p{margin:0;max-width:560px;font-size:17px;line-height:1.55;color:rgba(255,255,255,.9)}
+.cta .btn{white-space:nowrap;min-height:58px;padding:0 30px;border-radius:16px;font:600 16px 'Onest',Arial,sans-serif;background:#fff;color:#1a1a1a;border-color:#fff;box-shadow:0 12px 30px rgba(0,0,0,.14)}
+.cta .btn:hover{background:#111;color:#fff;border-color:#111;transform:translateY(-2px)}
+@media(max-width:900px){.cta{grid-template-columns:1fr;gap:26px;padding:40px 32px}.cta .btn{justify-self:start}}
+@media(max-width:600px){.cta{padding:30px 22px;border-radius:26px}.cta .btn{width:100%;white-space:normal;text-align:center}}
