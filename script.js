@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!/^\/thanks\/?/.test(window.location.pathname) && !document.querySelector('.tg-float')) {
     const tg = document.createElement('a');
     tg.className = 'tg-float';
-    tg.href = 'https://t.me/kotomatica100';
+    tg.href = 'https://t.me/kotomathadmin';
     tg.target = '_blank';
     tg.rel = 'noopener';
     tg.setAttribute('data-metrika-goal', 'telegram_float_click');
@@ -528,7 +528,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (notice) {
           notice.style.display = 'block';
           notice.classList.add('notice-error');
-          notice.textContent = 'Не удалось отправить заявку. Напишите нам в Telegram: @kotomatica100.';
+          notice.textContent = 'Не удалось отправить заявку. Напишите нам в Telegram: @kotomathadmin.';
         }
         return;
       }
@@ -600,7 +600,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (notice) {
           notice.style.display = 'block';
           notice.classList.add('notice-error');
-          notice.innerHTML = 'Не удалось отправить заявку автоматически. Напишите администратору в Telegram: <a href="https://t.me/kotomatica100" target="_blank" rel="noopener">@kotomatica100</a>.';
+          notice.innerHTML = 'Не удалось отправить заявку автоматически. Напишите администратору в Telegram: <a href="https://t.me/kotomathadmin" target="_blank" rel="noopener">@kotomathadmin</a>.';
         }
       } finally {
         clearTimeout(timer);

@@ -1113,3 +1113,10 @@ body:has(.pd-cookie[role=dialog]) .tg-float{display:none}
 .quiz-result h2{font-size:clamp(24px,3vw,32px);margin:6px 0 12px;line-height:1.25}
 .quiz-reset{border:0;background:none;color:#777;text-decoration:underline;cursor:pointer;font:inherit}
 @media(max-width:600px){.quiz-q{padding:16px}.quiz-opts{padding-left:0}.quiz-result{padding:24px}}
+
+.home-quiz-strip{padding:8px 0 0}
+.home-quiz-card{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;border-radius:24px;background:#fff4ec;border:1px solid #f4d9c8}
+.home-quiz-card h2{margin:6px 0 8px;font-size:clamp(22px,3vw,30px)}
+.home-quiz-card p{margin:0;max-width:640px;color:#5c5650}
+.home-quiz-card .btn{flex:none}
+@media(max-width:700px){.home-quiz-card{flex-direction:column;align-items:flex-start;padding:22px}.home-quiz-card .btn{width:100%;text-align:center}}
