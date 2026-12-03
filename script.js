@@ -36,28 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (goal) trackMetrikaGoal(goal, {path: window.location.pathname, href});
   }, true);
 
-  // Floating "write to us" buttons (MAX, WhatsApp, Telegram) on every page except the thanks page.
-  if (!/^\/thanks\/?/.test(window.location.pathname) && !document.querySelector('.chat-float')) {
-    const box = document.createElement('div');
-    box.className = 'chat-float';
-    [
-      ['max', 'MAX', 'https://max.ru/u/f9LHodD0cOJ88y7qnDPJzXtt57Pxg24VzxlMPpE4N-GkS7E8Y8X3p_A-Mls', 'max_float_click', '<path fill="currentColor" d="M12 2.5c-5.3 0-9.5 4-9.5 9.1 0 2.2.8 4.2 2.1 5.8L4 21.3c-.1.4.3.8.7.6l3.6-1.4c1.1.4 2.4.7 3.7.7 5.3 0 9.5-4 9.5-9.1S17.3 2.5 12 2.5Zm0 4.2a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Z"/>'],
-      ['wa', 'WhatsApp', 'https://wa.me/qr/S7YGXDKJHEGUE1', 'whatsapp_float_click', '<path fill="currentColor" d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.7-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/>'],
-      ['tg', 'Telegram', 'https://t.me/kotomathadmin', 'telegram_float_click', '<path fill="currentColor" d="M21.94 4.3a1.1 1.1 0 0 0-1.5-1.24L2.9 10.04c-.98.39-.97 1.78.02 2.15l4.3 1.6 1.66 5.2c.2.64 1 .84 1.48.38l2.43-2.33 4.4 3.24c.6.44 1.45.11 1.6-.62L21.94 4.3ZM9.8 14.04l7.86-6.94-6.06 7.9-.24 2.9-1.56-3.86Z"/>']
-    ].forEach(([key, name, href, goal, svg]) => {
-      const a = document.createElement('a');
-      a.className = 'chat-btn chat-btn-' + key;
-      a.href = href;
-      a.target = '_blank';
-      a.rel = 'noopener';
-      a.setAttribute('aria-label', 'Написать в ' + name);
-      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22">' + svg + '</svg><span>' + name + '</span>';
-      a.addEventListener('click', () => trackMetrikaGoal(goal, {path: window.location.pathname}));
-      box.appendChild(a);
-    });
-    document.body.appendChild(box);
-  }
-
   // ?goal=gaps|oge|ege|olymp in the URL preselects the goal in the booking form (links from the quiz and articles).
   try {
     const wantedGoal = {gaps: 'Закрыть пробелы', oge: 'ОГЭ', ege: 'ЕГЭ', olymp: 'Олимпиадная математика', school: 'Школьная математика'}[new URLSearchParams(window.location.search).get('goal') || ''];
