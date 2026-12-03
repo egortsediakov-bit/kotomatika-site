@@ -338,10 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const student = form.querySelector('input[name="student"]');
     const studentWrap = student?.closest('div');
     const nameWrap = form.querySelector('input[name="name"]')?.closest('div');
-    if (studentWrap) studentWrap.remove();
-    const classWrap = form.querySelector('select[name="class"]')?.closest('div');
-    if (classWrap) classWrap.remove();
-    if (nameWrap) nameWrap.classList.add('full');
+    // Student name and class stay: the lead server requires them (class must be 1–11).
     const comment = form.querySelector('textarea[name="comment"]');
     const commentWrap = comment?.closest('div');
     if (commentWrap && !form.querySelector('.km-comment-toggle')) {
