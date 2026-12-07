@@ -3,7 +3,7 @@
   'use strict';
   var SCRIPT = document.currentScript;
   var BASE = (SCRIPT && SCRIPT.src) ? new URL('./', SCRIPT.src).href : '/';
-  const KEY = 'kotomatika_analytics_20261018';
+  const KEY = 'kotomatika_analytics_20261207';
   const COUNTER = 112505956;
   const getChoice = () => { try { return localStorage.getItem(KEY); } catch (_) { return null; } };
   const saveChoice = (v) => { try { localStorage.setItem(KEY, v); } catch (_) {} };
@@ -19,6 +19,19 @@
       k.async=1; k.src=r; a.parentNode.insertBefore(k,a);
     })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id='+COUNTER,'ym');
     ym(COUNTER,'init',{ssr:true,webvisor:false,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+    startAvitoPixel();
+  }
+  // Avito ad pixel (id 4509340): loaded only together with Metrika, after the same opt-in.
+  function startAvitoPixel() {
+    var _apxl = window._apxl || (window._apxl = []);
+    _apxl.push({ id: 4509340, start: (new Date()).getTime() });
+    _apxl.q = _apxl.q || [];
+    _apxl.sendEvent = _apxl.sendEvent || function (args) { _apxl.q.push([args, location.href, (new Date()).getTime()]); };
+    if (document.getElementById('apxl-code')) return;
+    var ts = document.createElement('script');
+    ts.type = 'text/javascript'; ts.async = true; ts.id = 'apxl-code'; ts.src = 'https://ac.avito.ru/tag.js';
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(ts, s);
   }
   function addStyles() {
     const style = document.createElement('style');
@@ -28,7 +41,7 @@
   function showChoice() {
     if (document.querySelector('.pd-cookie')) return;
     const b=document.createElement('div'); b.className='pd-cookie';b.setAttribute('role','dialog');b.setAttribute('aria-label','Настройки cookie и аналитики');
-    b.innerHTML='<p><strong>Cookie и аналитика сайта</strong>. С вашего разрешения мы включим Яндекс Метрику: она использует файлы cookie, чтобы мы видели, как пользуются сайтом, и улучшали его. Пока вы не нажмёте «Разрешить», такие cookie не устанавливаются. Это необязательно для записи на занятие. <a href="'+BASE+'analytics-consent/">Условия согласия на аналитику</a> и <a href="'+BASE+'privacy/">Политика ПДн</a>.</p><div class="pd-cookie-actions"><button type="button" data-accept>Разрешить</button><button type="button" data-reject>Не разрешать</button></div>';
+    b.innerHTML='<p><strong>Cookie и аналитика сайта</strong>. С вашего разрешения мы включим Яндекс Метрику и пиксель Авито: они используют файлы cookie, чтобы мы видели, как пользуются сайтом, улучшали его и оценивали рекламу. Пока вы не нажмёте «Разрешить», такие cookie не устанавливаются. Это необязательно для записи на занятие. <a href="'+BASE+'analytics-consent/">Условия согласия на аналитику</a> и <a href="'+BASE+'privacy/">Политика ПДн</a>.</p><div class="pd-cookie-actions"><button type="button" data-accept>Разрешить</button><button type="button" data-reject>Не разрешать</button></div>';
     b.querySelector('[data-accept]').addEventListener('click',()=>{saveChoice('yes');b.remove();startAnalytics();});
     b.querySelector('[data-reject]').addEventListener('click',()=>{const running=initialized;saveChoice('no');b.remove();if(running)window.location.reload();});
     document.body.appendChild(b);
