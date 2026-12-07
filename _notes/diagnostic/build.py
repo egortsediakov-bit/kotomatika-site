@@ -24,7 +24,7 @@ ld=[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":
 html=f'''<!DOCTYPE html>
 
 <html lang="ru"><head>
-<script defer src="../analytics-consent.js?v=20261116"></script>
+<script defer src="../analytics-consent.js?v=20261207"></script>
 <script defer src="../promo-banner.js?v=20261128"></script>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>{TITLE}</title>
