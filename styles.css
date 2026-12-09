@@ -1293,3 +1293,17 @@ html[data-promo="closed"] [data-promo-only]{display:none!important}
   .promo-closed .btn{width:100%}
 }
 .thanks-actions .btn{text-align:center}
+
+/* Акция в первом экране: плашка над заголовком */
+.promo-hero-pill{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:0 0 22px;padding:8px 18px 8px 10px;border:1.5px solid var(--orange);border-radius:999px;background:#fff4ec;color:#2b2b2b;font:500 15px/1.35 'Onest',Arial,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(237,89,26,.12);transition:transform .2s,box-shadow .2s}
+.promo-hero-pill img{width:26px;height:auto;flex:none}
+.promo-hero-pill b{color:#b8410e}
+.promo-hero-pill-more{color:#b8410e;font-weight:700;white-space:nowrap}
+.promo-hero-pill:hover{transform:translateY(-1px);box-shadow:0 12px 30px rgba(237,89,26,.2)}
+.promo-hero-pill:hover .promo-hero-pill-more{text-decoration:underline}
+.promo-hero-pill:focus-visible{outline:3px solid #b8410e;outline-offset:3px}
+@media(max-width:600px){.promo-hero-pill{display:flex;border-radius:18px;padding:10px 14px 10px 10px;font-size:14px;margin-bottom:18px}}
+.promo-hero-pill{flex-wrap:nowrap;gap:10px;max-width:100%}
+.promo-hero-pill-text{min-width:0}
+@media(max-width:600px){.promo-hero-pill{align-items:center}.promo-hero-pill img{width:30px}}
+@media(min-width:601px){.promo-hero-pill{font-size:14px;padding:7px 16px 7px 10px}}
