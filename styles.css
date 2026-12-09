@@ -1307,3 +1307,12 @@ html[data-promo="closed"] [data-promo-only]{display:none!important}
 .promo-hero-pill-text{min-width:0}
 @media(max-width:600px){.promo-hero-pill{align-items:center}.promo-hero-pill img{width:30px}}
 @media(min-width:601px){.promo-hero-pill{font-size:14px;padding:7px 16px 7px 10px}}
+
+/* Главная: короткая карточка акции, подробности — на /novyj-god/ */
+.promo-ny--teaser{padding:40px 0}
+.promo-ny--teaser .promo-card{padding:28px 34px}
+.promo-teaser{margin:0}
+.promo-teaser-side{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.promo-teaser-side .btn{white-space:nowrap}
+@media(max-width:900px){.promo-teaser-side{grid-column:1 / -1}.promo-ny--teaser .promo-card{padding:24px 20px}}
+@media(max-width:600px){.promo-teaser-side .btn{width:100%}}

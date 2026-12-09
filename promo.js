@@ -52,7 +52,7 @@
     try { if (localStorage.getItem(BAR_KEY) === '1') return; } catch (_) {}
     if (document.querySelector('.promo-bar')) return;
 
-    var href = document.getElementById('new-year') ? '#new-year' : '/novyj-god/';
+    var href = /^\/novyj-god\/?$/.test(window.location.pathname) ? '#new-year' : '/novyj-god/';
     var bar = document.createElement('div');
     bar.className = 'promo-bar';
     bar.setAttribute('role', 'region');
