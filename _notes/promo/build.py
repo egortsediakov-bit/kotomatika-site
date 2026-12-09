@@ -23,7 +23,7 @@ V_CSS = re.search(r'styles\.css\?v=([0-9a-z]+)', about).group(1)
 V_JS = re.search(r'script\.js\?v=([0-9a-z]+)', about).group(1)
 V_CONSENT = re.search(r'analytics-consent\.js\?v=([0-9a-z]+)', about).group(1)
 V_POPUP = re.search(r'promo-banner\.js\?v=([0-9a-z]+)', about).group(1)
-V_PROMO = '20261209'
+V_PROMO = '20261209b'
 
 CAT = '/assets/hero-cat.webp'  # TODO(акция): заменить на кота в новогодней шапке, когда будет картинка
 
@@ -47,6 +47,33 @@ GOALS = [
     ('Олимпиадная математика', 'Олимпиада'),
     ('Поступление в школу / класс', 'Поступление в физмат-школу'),
 ]
+
+
+def teaser():
+    """Короткая карточка акции для главной: всё подробное — на /novyj-god/."""
+    return f'''<section class="section promo-ny promo-ny--teaser" id="new-year" aria-labelledby="ny-title"><div class="container"><div class="promo-card">
+  <div class="promo-open">
+    <div class="promo-head promo-teaser">
+      <img class="promo-cat" src="{CAT}" alt="Кот Котоматики машет лапой" width="160" height="246" loading="lazy">
+      <div class="promo-head-text">
+        <h2 id="ny-title">Новогодний подарок от Котоматики</h2>
+        <p class="promo-offer"><b>4 занятия 1 на 1 бесплатно</b> — диагностика и 3 урока с преподавателем. Заявки до <span data-promo-deadline>25 декабря</span>.</p>
+      </div>
+      <div class="promo-teaser-side">
+        <p class="promo-counter" aria-live="polite">Осталось <b data-promo-left>10</b> из <span data-promo-total>10</span> <span data-promo-places-word>мест</span></p>
+        <a class="btn primary" href="/novyj-god/" data-metrika-goal="promo_home_more_click">Подробнее и заявка</a>
+      </div>
+    </div>
+  </div>
+  <div class="promo-closed" hidden>
+    <img class="promo-cat" src="{CAT}" alt="Кот Котоматики" width="160" height="246" loading="lazy">
+    <div>
+      <h2>Места в новогодней акции закончились</h2>
+      <p>Бесплатный первый урок по-прежнему доступен, а к абонементу до <span data-promo-bonus>31 января</span> — новогодний бонус.</p>
+      <a class="btn primary" href="#lead-form" data-metrika-goal="promo_closed_cta_click">Записаться на бесплатный урок</a>
+    </div>
+  </div>
+</div></div></section>'''
 
 
 def block(on_page):
@@ -180,7 +207,7 @@ def main():
     p = 'index.html'
     s = open(p, encoding='utf-8').read()
     start, end = '<!-- promo:new-year:start -->', '<!-- promo:new-year:end -->'
-    chunk = f'{start}\n{block(False)}\n{end}'
+    chunk = f'{start}\n{teaser()}\n{end}'
     if start in s:
         s = re.sub(re.escape(start) + '.*?' + re.escape(end), lambda _: chunk, s, flags=re.S)
     else:

@@ -27,7 +27,7 @@ html=f'''<!DOCTYPE html>
 <script defer src="../analytics-consent.js?v=20261207"></script>
 <script defer src="../promo-banner.js?v=20261209"></script>
 <script defer src="../promo-config.js"></script>
-<script defer src="../promo.js?v=20261209"></script>
+<script defer src="../promo.js?v=20261209b"></script>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>{TITLE}</title>
 <meta content="{DESC}" name="description"/>
