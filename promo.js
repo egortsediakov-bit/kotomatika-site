@@ -38,7 +38,6 @@
     setAll('[data-promo-places-word]', plural(total, 'места', 'мест', 'мест'));
     setAll('[data-promo-left-word]', placesWord);
     setAll('[data-promo-deadline]', humanDate(cfg.applyDeadline));
-    setAll('[data-promo-bonus]', humanDate(cfg.bonusDeadline));
     setAll('[data-promo-month]', String(cfg.lessonsMonth || ''));
 
     document.querySelectorAll('.promo-open').forEach(function (el) { el.hidden = !isOpen; });
