@@ -103,6 +103,8 @@
   var shown = false;
   function show(force) {
     if (shown || (!force && hiddenNow())) return;
+    // Пока идёт новогодняя акция (promo.js ставит data-promo="open"), это окно не показываем.
+    if (!force && document.documentElement.getAttribute('data-promo') === 'open') return;
     // Не накладываемся на баннер аналитики и на окно подтверждения родителя.
     if (!force && ((CONFIG.waitForAnalytics && document.querySelector('.pd-cookie')) || document.querySelector('.parent-confirm-modal.is-open'))) return;
     shown = true;

@@ -15,7 +15,7 @@ def page(path,title,desc,ogtype,ld,body,depth):
 
 <html lang="ru"><head>
 <script defer src="{up}analytics-consent.js?v=20261207"></script>
-<script defer src="{up}promo-banner.js?v=20261116"></script>
+<script defer src="{up}promo-banner.js?v=20261209"></script>
 <script defer src="{up}promo-config.js"></script>
 <script defer src="{up}promo.js?v=20261209"></script>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
