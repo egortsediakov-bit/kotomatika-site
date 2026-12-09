@@ -319,7 +319,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Student name and class stay: the lead server requires them (class must be 1–11).
     const comment = form.querySelector('textarea[name="comment"]');
     const commentWrap = comment?.closest('div');
-    if (commentWrap && !form.querySelector('.km-comment-toggle')) {
+    if (commentWrap && !form.hasAttribute('data-promo-form') && !form.querySelector('.km-comment-toggle')) {
       commentWrap.hidden = true;
       const toggle = document.createElement('button');
       toggle.type = 'button';
@@ -376,7 +376,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!button || form.querySelector('.km-form-next')) return;
     const note = document.createElement('p');
     note.className = 'km-form-next';
-    note.textContent = 'Напишем или позвоним, чтобы договориться о времени урока. Это бесплатно.';
+    note.textContent = form.hasAttribute('data-promo-form')
+      ? 'Ответим в течение дня в выбранном мессенджере. Если мест не хватит — бесплатный первый урок всё равно за вами.'
+      : 'Напишем или позвоним, чтобы договориться о времени урока. Это бесплатно.';
     button.after(note);
   };
 
@@ -459,7 +461,10 @@ document.addEventListener('DOMContentLoaded', () => {
     trap.innerHTML = '<label>Ваш сайт<input type="text" name="website_url" tabindex="-1" autocomplete="off"></label>';
     form.appendChild(trap);
     const funnelPrefix = String(form.dataset.metrikaPrefix || '').trim();
+    const isPromo = form.hasAttribute('data-promo-form');
     const funnelGoal = (stage) => {
+      // New-year promo form: its own goals; a successful lead is promo_form_submit.
+      if (isPromo) return {start: 'promo_form_start', submit: 'promo_form_attempt', success: 'promo_form_submit', error: 'promo_form_error'}[stage] || `promo_form_${stage}`;
       if (form.hasAttribute('data-home-booking')) return `home_form_${stage}`;
       if (funnelPrefix) return `${funnelPrefix}_form_${stage}`;
       return `booking_form_${stage}`;
@@ -570,6 +575,8 @@ document.addEventListener('DOMContentLoaded', () => {
         ? (baseComment ? baseComment + ' | ' : '') + 'Удобное время связи: ' + contactTime.toLowerCase()
         : baseComment;
       if (messengerValue) composedComment = (composedComment ? composedComment + ' | ' : '') + 'Связаться: ' + messengerValue;
+      // TODO(акция): если обработчик заявок научится принимать отдельное поле, передавать source: "new-year-promo" там.
+      if (isPromo) composedComment = '[Новогодняя акция] ' + composedComment;
 
       const payload = {
         name: parentNameResult.value,
@@ -656,7 +663,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const mHidden = form.querySelector('input[name="messenger"]'); if (mHidden) mHidden.value = '';
 
         // A short pause lets the Metrika goals leave the page, then the thank-you page opens.
-        setTimeout(() => { window.location.assign(new URL('thanks/', KM_SCRIPT_BASE).href); }, 600);
+        setTimeout(() => { window.location.assign(new URL(isPromo ? 'thanks/?promo=1' : 'thanks/', KM_SCRIPT_BASE).href); }, 600);
       } catch (error) {
         console.error('Booking submit error:', error);
         trackMetrikaGoal(funnelGoal('error'), {path: window.location.pathname});

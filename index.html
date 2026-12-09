@@ -2,7 +2,9 @@
 <html lang="ru">
 <head>
 <script defer src="analytics-consent.js?v=20261207"></script>
-<script defer src="promo-banner.js?v=20261128"></script>
+<script defer src="promo-banner.js?v=20261209"></script>
+<script defer src="promo-config.js"></script>
+<script defer src="promo.js?v=20261209"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Котоматика — онлайн-школа математики | Репетитор по математике онлайн</title>
@@ -20,7 +22,7 @@
 <meta name="twitter:title" content="Котоматика — онлайн-школа математики | Репетитор по математике онлайн">
 <meta name="twitter:description" content="Котоматика — онлайн-школа математики. Индивидуальные занятия, закрытие пробелов, подготовка к ОГЭ и ЕГЭ.">
 <meta name="twitter:image" content="https://kotomatika.ru/assets/og-image.jpg">
-<link rel="stylesheet" href="styles.css?v=20261203w">
+<link rel="stylesheet" href="styles.css?v=20261209c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Котоматика","url":"https://kotomatika.ru","logo":"https://kotomatika.ru/assets/kotomatika-cat.webp","description":"Онлайн-школа математики: индивидуальные занятия, подготовка к ОГЭ и ЕГЭ."}</script>
 </head>
 <body class="home-conversion">
@@ -43,6 +45,7 @@
   <div class="container home-hero-grid">
     <div class="home-hero-copy">
       
+      <a class="promo-hero-pill" href="#new-year" data-promo-only data-metrika-goal="promo_hero_link_click"><img src="/assets/hero-cat.webp" alt="" width="26" height="40"><span class="promo-hero-pill-text"><b>Новогодний подарок:</b> 4 занятия бесплатно · осталось <span data-promo-left>10</span> <span data-promo-left-word>мест</span> <span class="promo-hero-pill-more">Подробнее<span aria-hidden="true">&nbsp;→</span></span></span></a>
       <h1>С нами ваш ребёнок поймёт математику</h1>
       <p class="home-hero-lead">Разбираем школьную программу, закрываем пробелы и готовим к ОГЭ, ЕГЭ и олимпиадам. Объясняем спокойно, последовательно и простыми словами.</p>
       <div class="home-pills" aria-label="Форматы обучения"><span class="home-pill-free">Первый урок бесплатно</span><span>1–11 класс</span><span>ОГЭ и ЕГЭ</span><span>Индивидуально и в группе</span></div>
@@ -86,6 +89,65 @@
     </div>
   </div>
 </section>
+
+<!-- promo:new-year:start -->
+<section class="section promo-ny" id="new-year" aria-labelledby="ny-title"><div class="container"><div class="promo-card">
+  <div class="promo-open">
+    <div class="promo-head">
+      <img class="promo-cat" src="/assets/hero-cat.webp" alt="Кот Котоматики машет лапой" width="160" height="246" loading="lazy">
+      <div class="promo-head-text">
+        <h2 id="ny-title">Новогодний подарок от Котоматики</h2>
+        <p class="promo-offer"><b>4 занятия 1 на 1 бесплатно</b> — диагностика и 3 урока с преподавателем</p>
+      </div>
+      <p class="promo-counter" aria-live="polite">Осталось <b data-promo-left>10</b> из <span data-promo-total>10</span> <span data-promo-places-word>мест</span></p>
+    </div>
+    <div class="promo-grid">
+      <div class="promo-info">
+        <h3>Как это работает</h3>
+        <ol class="promo-steps"><li><span>Оставьте заявку до <span data-promo-deadline>25 декабря</span>.</span></li><li><span>Мы ответим в течение дня и подберём преподавателя под задачу.</span></li><li><span>В январе — 4 занятия по 60 минут онлайн.</span></li><li><span>После последнего урока — короткое видео о ваших впечатлениях.</span></li></ol>
+        <div class="promo-ask">
+          <h3>Что мы попросим взамен</h3>
+          <p>Видео на 30–60 секунд о впечатлениях от занятий. Можно без лица в кадре — только голос и тетрадь. Нам важен честный отзыв, не обязательно хвалебный. Видео мы можем разместить на сайте и в соцсетях школы — только с вашего письменного согласия.</p>
+        </div>
+        <p class="promo-fit"><b>Кому подойдёт.</b> Ученикам 1–11 классов с конкретной задачей: ОГЭ, ЕГЭ, пробелы в школьной программе, олимпиада, поступление в физмат-школу.</p>
+      </div>
+      <div class="promo-form-card">
+        <h3>Заявка на участие</h3>
+        <form data-booking data-promo-form>
+          <div class="home-form-grid">
+            <div><label for="ny-name">Ваше имя</label><input id="ny-name" name="name" autocomplete="name" inputmode="text" placeholder="Как к вам обращаться?" required></div>
+            <div><label for="ny-student">Имя ученика</label><input id="ny-student" name="student" autocomplete="off" inputmode="text" placeholder="Имя ребёнка" required></div>
+            <div><label for="ny-class">Класс ученика</label><select id="ny-class" name="class" required><option value="">Выберите класс</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select></div>
+            <div><label for="ny-goal">Задача</label><select id="ny-goal" name="goal" required><option value="">Выберите задачу</option><option value="Школьная математика">Школьная программа</option><option value="ОГЭ">ОГЭ</option><option value="ЕГЭ">ЕГЭ</option><option value="Олимпиадная математика">Олимпиада</option><option value="Поступление в школу / класс">Поступление в физмат-школу</option></select></div>
+            <div class="full"><label for="ny-contact">Телефон</label><input id="ny-contact" name="contact" type="tel" autocomplete="tel" autocapitalize="off" spellcheck="false" placeholder="+7 999 123-45-67" required></div>
+            <div class="full"><label for="ny-comment">Что сейчас трудно? <span class="promo-optional">необязательно</span></label><textarea id="ny-comment" name="comment" rows="3" placeholder="Например: дроби, текстовые задачи, вторая часть ОГЭ"></textarea></div>
+            <div class="full consent-row"><label class="consent-label"><input type="checkbox" name="consent" required><span>Согласен(на) с <a href="/novyj-god/usloviya/">условиями акции</a> и обработкой персональных данных — моих и ученика. Подтверждаю, что я родитель или законный представитель ученика. <a href="/consent/">Текст согласия</a> · <a href="/privacy/">Политика обработки данных</a>.</span></label></div>
+            <div class="full"><button class="btn primary home-submit" type="submit">Отправить заявку</button><div class="notice" role="status" aria-live="polite"></div></div>
+          </div>
+        </form>
+      </div>
+    </div>
+    <div class="promo-faq">
+      <h3>Вопросы об акции</h3>
+      <div class="faq"><div class="faq-item"><button class="faq-q" type="button">Что если мест не хватит?<span>+</span></button><div class="faq-a">Бесплатный первый урок остаётся за вами, а к абонементу добавим новогодний бонус.</div></div><div class="faq-item"><button class="faq-q" type="button">Обязательно ли показывать лицо?<span>+</span></button><div class="faq-a">Нет. Можно записать только голос и показать тетрадь или экран урока.</div></div><div class="faq-item"><button class="faq-q" type="button">Что если занятия не понравятся?<span>+</span></button><div class="faq-a">Так и скажите в видео. Нам нужен честный отзыв.</div></div><div class="faq-item"><button class="faq-q" type="button">Нужно ли потом покупать абонемент?<span>+</span></button><div class="faq-a">Нет. Продолжать или нет — решаете вы.</div></div></div>
+      <a class="promo-terms-link" href="/novyj-god/usloviya/">Полные условия акции</a>
+    </div>
+  </div>
+  <div class="promo-closed" hidden>
+    <img class="promo-cat" src="/assets/hero-cat.webp" alt="Кот Котоматики" width="160" height="246" loading="lazy">
+    <div>
+      <h2>Места в новогодней акции закончились</h2>
+      <p>Бесплатный первый урок по-прежнему доступен, а к абонементу до <span data-promo-bonus>31 января</span> — новогодний бонус.</p>
+      <a class="btn primary" href="#lead-form" data-metrika-goal="promo_closed_cta_click">Записаться на бесплатный урок</a>
+    </div>
+  </div>
+  <!-- TODO(акция): в феврале добавить сюда видео участников и включить showReviews в promo-config.js -->
+  <div class="promo-reviews" data-promo-reviews hidden>
+    <h3>Отзывы участников новогодней акции</h3>
+    <div class="promo-reviews-list"></div>
+  </div>
+</div></div></section>
+<!-- promo:new-year:end -->
 
 <section class="home-quiz-strip"><div class="container"><div class="home-quiz-card">
   <div><div class="eyebrow">Бесплатный тест для родителей</div><h2>Не уверены, в чём трудности у ребёнка?</h2><p>10 вопросов за 2 минуты: покажем, есть ли признаки пробелов, и подскажем, с чего начать. Без телефона и регистрации.</p></div>
@@ -206,6 +268,6 @@
 
 <a class="home-mobile-cta" href="#lead-form" data-metrika-goal="home_mobile_sticky">Записаться на бесплатный урок</a>
 <script src="config.js?v=20260921-conversion2"></script>
-<script src="script.js?v=20261203j"></script>
+<script src="script.js?v=20261209b"></script>
 </body>
 </html>

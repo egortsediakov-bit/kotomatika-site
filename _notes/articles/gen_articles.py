@@ -3,6 +3,8 @@ src=open('about/index.html',encoding='utf-8').read()
 decor=re.search(r'<div aria-hidden="true" class="math-decor-layer">.*?</div>',src,re.S).group(0)
 header=re.search(r'<header class="header">.*?</header>',src,re.S).group(0)
 footer=re.search(r'<footer class="footer">.*?</footer>',src,re.S).group(0)
+V_CSS=re.search(r'styles\.css\?v=([0-9a-z]+)',src).group(1)
+V_JS=re.search(r'script\.js\?v=([0-9a-z]+)',src).group(1)
 ORG='{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Котоматика","url":"https://kotomatika.ru","logo":"https://kotomatika.ru/assets/kotomatika-cat.webp","description":"Онлайн-школа математики: индивидуальные занятия, подготовка к ОГЭ и ЕГЭ."}'
 def crumbs(items):
     return json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(items)]},ensure_ascii=False)
@@ -13,7 +15,9 @@ def page(path,title,desc,ogtype,ld,body,depth):
 
 <html lang="ru"><head>
 <script defer src="{up}analytics-consent.js?v=20261207"></script>
-<script defer src="{up}promo-banner.js?v=20261116"></script>
+<script defer src="{up}promo-banner.js?v=20261209"></script>
+<script defer src="{up}promo-config.js"></script>
+<script defer src="{up}promo.js?v=20261209"></script>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>{title}</title>
 <meta content="{desc}" name="description"/>
@@ -23,14 +27,14 @@ def page(path,title,desc,ogtype,ld,body,depth):
 <meta content="{title}" property="og:title"/><meta content="{desc}" property="og:description"/>
 <meta content="{url}" property="og:url"/><meta content="https://kotomatika.ru/assets/og-image.jpg" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/><meta content="{title}" name="twitter:title"/><meta content="{desc}" name="twitter:description"/><meta content="https://kotomatika.ru/assets/og-image.jpg" name="twitter:image"/>
-<link href="{up}styles.css?v=20261202" rel="stylesheet"/>
+<link href="{up}styles.css?v={V_CSS}" rel="stylesheet"/>
 {''.join(f'<script type="application/ld+json">{x}</script>' for x in ld)}</head><body>
 
 {decor}
 {header}
 <main>{body}</main>
 {footer}
-<script src="{up}script.js?v=20261202"></script>
+<script src="{up}script.js?v={V_JS}"></script>
 </body></html>
 '''
     os.makedirs(path,exist_ok=True)
