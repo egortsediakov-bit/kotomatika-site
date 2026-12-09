@@ -16,7 +16,7 @@
   }
   function humanDate(iso) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
-    return m ? Number(m[3]) + ' ' + MONTHS[Number(m[2]) - 1] : '';
+    return m ? Number(m[3]) + '\u00a0' + MONTHS[Number(m[2]) - 1] : '';
   }
   // Сегодняшняя дата по Москве (UTC+3) в виде ГГГГ-ММ-ДД.
   function todayMsk() {
