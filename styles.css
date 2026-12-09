@@ -1316,3 +1316,6 @@ html[data-promo="closed"] [data-promo-only]{display:none!important}
 .promo-teaser-side .btn{white-space:nowrap}
 @media(max-width:900px){.promo-teaser-side{grid-column:1 / -1}.promo-ny--teaser .promo-card{padding:24px 20px}}
 @media(max-width:600px){.promo-teaser-side .btn{width:100%}}
+.promo-terms p.promo-terms-back{margin-top:40px}
+.promo-hero-pill img{width:34px}
+.promo-cat{width:116px}@media(max-width:600px){.promo-cat{width:80px}}
