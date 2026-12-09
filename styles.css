@@ -1223,7 +1223,6 @@ section:not(.home-hero):not(.hero):not(.hero-small):not(.landing-hero):not(.revi
 @media(max-width:1050px){.home-hero-cat{right:18px;top:-96px;width:100px}.home-hero-side{margin-top:40px}.home-hero-team-head{padding-right:0}}
 @media(max-width:600px){.home-hero-cat{width:84px;top:-84px;right:8px}.home-hero-side{margin-top:56px}}
 @media (prefers-reduced-motion:reduce){.home-hero-cat{animation:none}}
-@media(min-width:601px){.home-hero-copy .actions{justify-content:center;width:fit-content;min-width:100%;max-width:100%}}
 
 /* ===== Новогодняя акция (promo.js, promo-config.js, _notes/promo/build.py) ===== */
 html[data-promo="closed"] [data-promo-only]{display:none!important}
@@ -1319,3 +1318,4 @@ html[data-promo="closed"] [data-promo-only]{display:none!important}
 .promo-terms p.promo-terms-back{margin-top:40px}
 .promo-hero-pill img{width:34px}
 .promo-cat{width:116px}@media(max-width:600px){.promo-cat{width:80px}}
+@media(min-width:601px){.home-hero-copy .actions{justify-content:flex-start}}
