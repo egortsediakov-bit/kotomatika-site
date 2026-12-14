@@ -1290,6 +1290,13 @@ html[data-promo="closed"] [data-promo-only]{display:none!important}
   .promo-form-card{padding:20px 16px}
   .promo-closed{flex-direction:column;align-items:flex-start;gap:16px}
   .promo-closed .btn{width:100%}
+
+  .promo-ny:not(.promo-ny--teaser){padding:24px 0}
+  .promo-head:not(.promo-teaser){grid-template-columns:56px minmax(0,1fr);gap:12px;margin-bottom:24px}
+  .promo-head:not(.promo-teaser) .promo-head-text{grid-column:1 / -1;grid-row:1}
+  .promo-head:not(.promo-teaser) h1{font-size:clamp(24px,6.4vw,32px);line-height:1.15}
+  .promo-head:not(.promo-teaser) .promo-cat{width:100%}
+  .promo-head:not(.promo-teaser) .promo-counter{grid-column:2;display:block;padding:10px 8px;white-space:normal}
 }
 .thanks-actions .btn{text-align:center}
 
