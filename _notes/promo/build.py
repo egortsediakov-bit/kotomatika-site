@@ -57,10 +57,10 @@ def teaser():
       <img class="promo-cat" src="{CAT}" alt="Кот Котоматики в новогодней шапке машет лапой" width="160" height="191" loading="lazy">
       <div class="promo-head-text">
         <h2 id="ny-title">Новогодний подарок от Котоматики</h2>
-        <p class="promo-offer"><b>4 занятия 1 на 1 бесплатно</b> — диагностика и 3 урока с преподавателем. Заявки до <span data-promo-deadline>25 декабря</span>.</p>
+        <p class="promo-offer"><b>4 занятия 1 на 1 бесплатно</b> — диагностика и 3 урока с преподавателем. Взамен мы просим лишь видеоотзыв. Заявки до <span data-promo-deadline>25 декабря</span>.</p>
       </div>
       <div class="promo-teaser-side">
-        <p class="promo-counter" aria-live="polite">Осталось <b data-promo-left>10</b> из <span data-promo-total>10</span> <span data-promo-places-word>мест</span></p>
+        <p class="promo-counter" aria-live="polite">Осталось <b data-promo-left>4</b> из <span data-promo-total>10</span> <span data-promo-places-word>мест</span></p>
         <a class="btn primary" href="/novyj-god/" data-metrika-goal="promo_home_more_click">Подробнее</a>
       </div>
     </div>
@@ -92,9 +92,9 @@ def block(on_page):
       <img class="promo-cat" src="{CAT}" alt="Кот Котоматики в новогодней шапке машет лапой" width="160" height="191" loading="lazy">
       <div class="promo-head-text">
         <{h} id="ny-title">Новогодний подарок от Котоматики</{h}>
-        <p class="promo-offer"><b>4 занятия 1 на 1 бесплатно</b> — диагностика и 3 урока с преподавателем</p>
+        <p class="promo-offer"><b>4 занятия 1 на 1 бесплатно</b> — диагностика и 3 урока с преподавателем. Взамен мы просим лишь видеоотзыв.</p>
       </div>
-      <p class="promo-counter" aria-live="polite">Осталось <b data-promo-left>10</b> из <span data-promo-total>10</span> <span data-promo-places-word>мест</span></p>
+      <p class="promo-counter" aria-live="polite">Осталось <b data-promo-left>4</b> из <span data-promo-total>10</span> <span data-promo-places-word>мест</span></p>
     </div>
     <div class="promo-grid">
       <div class="promo-info">

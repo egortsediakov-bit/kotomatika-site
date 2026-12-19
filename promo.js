@@ -59,8 +59,8 @@
     bar.innerHTML =
       '<div class="container promo-bar-in">' +
         '<a class="promo-bar-link" href="' + href + '" data-metrika-goal="promo_banner_click">' +
-          '<span><b>Новогодний подарок:</b> 4 занятия бесплатно для ' + total + ' ' + plural(total, 'семьи', 'семей', 'семей') +
-          ' · осталось ' + left + ' ' + plural(left, 'место', 'места', 'мест') + '</span>' +
+          '<span><b>Новогодний подарок:</b> 4 занятия бесплатно. Взамен мы просим лишь видеоотзыв. ' +
+          'Осталось&nbsp;' + left + '&nbsp;из&nbsp;' + total + '&nbsp;' + plural(total, 'места', 'мест', 'мест') + '</span>' +
           '<span class="promo-bar-more">Подробнее<span aria-hidden="true"> →</span></span>' +
         '</a>' +
         '<button type="button" class="promo-bar-close" aria-label="Скрыть новогоднюю плашку">×</button>' +

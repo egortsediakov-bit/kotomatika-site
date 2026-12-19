@@ -15,7 +15,7 @@
 window.KOTOMATIKA_PROMO = {
   state: "active",
   placesTotal: 10,
-  placesLeft: 10,
+  placesLeft: 4,
   applyDeadline: "2026-12-25",
   lessonsMonth: "январь 2027",
   showReviews: false
