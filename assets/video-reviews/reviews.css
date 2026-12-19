@@ -1,5 +1,5 @@
 .video-reviews { background: var(--bg); }
-.video-reviews .container { width: calc(100% - clamp(28px, 6vw, 144px)); }
+.video-reviews .container { max-width: 1080px; }
 .vr-head {
   display: grid; grid-template-columns: 1fr auto; align-items: center;
   gap: 12px; margin-bottom: 30px;
@@ -24,12 +24,12 @@
   display: flex; flex-direction: column; min-width: 0; scroll-snap-align: start;
   border-radius: var(--radius); overflow: hidden; background: #fff;
 }
-.vr-media { position: relative; aspect-ratio: 4/5; background: #000; }
+.vr-media { position: relative; aspect-ratio: 9/16; background: #000; }
 .vr-caption {
   display: flex; flex-direction: column; flex: 1; gap: 12px;
-  padding: clamp(18px, 1.7vw, 32px); font-size: clamp(16px, 1.1vw, 20px);
+  padding: clamp(18px, 1.7vw, 22px); font-size: 16px;
 }
-.vr-caption h3 { margin: 0; font-size: clamp(17px, 1.4vw, 26px); line-height: 1.3; }
+.vr-caption h3 { margin: 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.3; }
 .vr-caption p { margin: 0; color: var(--muted); font-size: inherit; line-height: 1.45; }
 .vr-caption .vr-result {
   margin-top: auto; border-left: 3px solid var(--orange); padding-left: 12px;
@@ -51,9 +51,8 @@
   border-radius: 20px; color: white; background: #000a; font: 600 14px var(--font-secondary);
 }
 @media (max-width: 700px) {
-  .video-reviews .container { width: calc(100% - 28px); max-width: 480px; }
+  .video-reviews .container { max-width: 390px; }
   .vr-head p { grid-column: 1 / -1; }
-  .vr-media { aspect-ratio: 3/4; }
   .vr-track { grid-auto-columns: 100%; }
   .vr-head { margin-bottom: 18px; }
   .vr-head h2 { font-size: clamp(18px, 5.6vw, 26px); }
