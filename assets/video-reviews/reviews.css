@@ -1,7 +1,11 @@
 .video-reviews { background: var(--bg); }
-.video-reviews .container { max-width: 1080px; }
-.vr-head, .vr-nav { display: flex; align-items: center; gap: 10px; }
-.vr-head { justify-content: space-between; margin-bottom: 30px; }
+.video-reviews .container { width: calc(100% - clamp(28px, 6vw, 144px)); }
+.vr-head {
+  display: grid; grid-template-columns: 1fr auto; align-items: center;
+  gap: 12px; margin-bottom: 30px;
+}
+.vr-head p { margin: 0; color: var(--muted); font-size: clamp(16px, 1.35vw, 22px); line-height: 1.4; }
+.vr-nav { display: flex; gap: 10px; grid-column: 2; grid-row: 1 / 3; }
 .vr-head h2 { margin: 0; }
 .video-reviews button { border: 0; padding: 0; cursor: pointer; }
 .vr-nav button {
@@ -17,11 +21,22 @@
 }
 .vr-track::-webkit-scrollbar { display: none; }
 .vr-card {
-  position: relative; aspect-ratio: 9/16; scroll-snap-align: start;
-  border-radius: var(--radius); overflow: hidden; background: #000; min-width: 0;
+  display: flex; flex-direction: column; min-width: 0; scroll-snap-align: start;
+  border-radius: var(--radius); overflow: hidden; background: #fff;
+}
+.vr-media { position: relative; aspect-ratio: 4/5; background: #000; }
+.vr-caption {
+  display: flex; flex-direction: column; flex: 1; gap: 12px;
+  padding: clamp(18px, 1.7vw, 32px); font-size: clamp(16px, 1.1vw, 20px);
+}
+.vr-caption h3 { margin: 0; font-size: clamp(17px, 1.4vw, 26px); line-height: 1.3; }
+.vr-caption p { margin: 0; color: var(--muted); font-size: inherit; line-height: 1.45; }
+.vr-caption .vr-result {
+  margin-top: auto; border-left: 3px solid var(--orange); padding-left: 12px;
+  color: var(--ink); font-weight: 600;
 }
 .vr-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.vr-card video:not([controls]) { object-fit: cover; }
+.vr-card video:not(:fullscreen) { object-fit: cover; object-position: center 32%; }
 .vr-card button {
   position: absolute; inset: 0; width: 100%; border-radius: inherit;
   background: linear-gradient(transparent 70%, #0006); outline-offset: -5px;
@@ -36,11 +51,13 @@
   border-radius: 20px; color: white; background: #000a; font: 600 14px var(--font-secondary);
 }
 @media (max-width: 700px) {
-  .video-reviews .container { max-width: 390px; }
+  .video-reviews .container { width: calc(100% - 28px); max-width: 480px; }
+  .vr-head p { grid-column: 1 / -1; }
+  .vr-media { aspect-ratio: 3/4; }
   .vr-track { grid-auto-columns: 100%; }
   .vr-head { margin-bottom: 18px; }
   .vr-head h2 { font-size: clamp(18px, 5.6vw, 26px); }
-  .vr-nav { gap: 6px; }
+  .vr-nav { gap: 6px; grid-row: 1; }
   .vr-nav button { width: 40px; height: 40px; }
   .vr-card button::before, .vr-card button::after { bottom: 110px; }
   .vr-card span { bottom: 82px; }
