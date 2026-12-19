@@ -23,6 +23,8 @@
 <meta name="twitter:description" content="Котоматика — онлайн-школа математики. Индивидуальные занятия, закрытие пробелов, подготовка к ОГЭ и ЕГЭ.">
 <meta name="twitter:image" content="https://kotomatika.ru/assets/og-image.jpg">
 <link rel="stylesheet" href="styles.css?v=20261209g">
+<link rel="stylesheet" href="/assets/video-reviews/reviews.css">
+<script defer src="/assets/video-reviews/reviews.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Котоматика","url":"https://kotomatika.ru","logo":"https://kotomatika.ru/assets/kotomatika-cat.webp","description":"Онлайн-школа математики: индивидуальные занятия, подготовка к ОГЭ и ЕГЭ."}</script>
 </head>
 <body class="home-conversion">
@@ -144,6 +146,36 @@
     </a>
   </div>
 </div></section>
+
+<section class="section video-reviews" id="video-reviews" aria-labelledby="video-title" aria-roledescription="карусель">
+  <div class="container">
+    <div class="vr-head">
+      <h2 id="video-title">Видеоотзывы</h2>
+      <div class="vr-nav">
+        <button type="button" aria-label="Предыдущий отзыв" aria-controls="vr-track" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button type="button" aria-label="Следующий отзыв" aria-controls="vr-track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div class="vr-track" id="vr-track">
+      <div class="vr-card">
+        <video controls playsinline preload="none" aria-label="Видеоотзыв 1 из 4" poster="/assets/video-reviews/review-2.webp" src="/assets/video-reviews/review-2.mp4"></video>
+        <button type="button" hidden aria-label="Смотреть отзыв 1 из 4"><span>0:26</span></button>
+      </div>
+      <div class="vr-card">
+        <video controls playsinline preload="none" aria-label="Видеоотзыв 2 из 4" poster="/assets/video-reviews/review-3.webp" src="/assets/video-reviews/review-3.mp4"></video>
+        <button type="button" hidden aria-label="Смотреть отзыв 2 из 4"><span>1:35</span></button>
+      </div>
+      <div class="vr-card">
+        <video controls playsinline preload="none" aria-label="Видеоотзыв 3 из 4" poster="/assets/video-reviews/review-4.webp" src="/assets/video-reviews/review-4.mp4"></video>
+        <button type="button" hidden aria-label="Смотреть отзыв 3 из 4"><span>1:31</span></button>
+      </div>
+      <div class="vr-card">
+        <video controls playsinline preload="none" aria-label="Видеоотзыв 4 из 4" poster="/assets/video-reviews/review-1.webp" src="/assets/video-reviews/review-1.mp4"></video>
+        <button type="button" hidden aria-label="Смотреть отзыв 4 из 4"><span>0:34</span></button>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section class="section dark" id="how"><div class="container home-how-grid">
   <div><div class="eyebrow" style="color:#ff6a00">Всё в одном чате</div><h2>Как проходит занятие</h2><p class="home-dark-lead">После подбора преподавателя создаём общий чат. Там родители напрямую общаются с преподавателем, получают ссылку на урок, запись занятия и домашнюю работу.</p></div>
