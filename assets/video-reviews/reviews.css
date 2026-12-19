@@ -1,0 +1,47 @@
+.video-reviews { background: var(--bg); }
+.video-reviews .container { max-width: 1080px; }
+.vr-head, .vr-nav { display: flex; align-items: center; gap: 10px; }
+.vr-head { justify-content: space-between; margin-bottom: 30px; }
+.vr-head h2 { margin: 0; }
+.video-reviews button { border: 0; padding: 0; cursor: pointer; }
+.vr-nav button {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border-radius: 50%; background: var(--orange); color: white;
+}
+.vr-nav svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.vr-nav button:disabled { background: var(--gray); color: var(--muted); cursor: default; }
+.vr-nav button:enabled:hover, .vr-card button:hover::before { background: var(--ink); }
+.vr-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 40px) / 3);
+  gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.vr-track::-webkit-scrollbar { display: none; }
+.vr-card {
+  position: relative; aspect-ratio: 9/16; scroll-snap-align: start;
+  border-radius: var(--radius); overflow: hidden; background: #000; min-width: 0;
+}
+.vr-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.vr-card video:not([controls]) { object-fit: cover; }
+.vr-card button {
+  position: absolute; inset: 0; width: 100%; border-radius: inherit;
+  background: linear-gradient(transparent 70%, #0006); outline-offset: -5px;
+}
+.vr-card button::before, .vr-card button::after {
+  content: ""; position: absolute; bottom: 48px; left: 48px; transform: translate(-50%,50%);
+}
+.vr-card button::before { width: 56px; height: 56px; border-radius: 50%; background: var(--orange); }
+.vr-card button::after { margin-left: 3px; border: 12px solid transparent; border-left: 19px solid white; border-right: 0; }
+.vr-card span {
+  position: absolute; bottom: 18px; right: 18px; padding: 5px 11px;
+  border-radius: 20px; color: white; background: #000a; font: 600 14px var(--font-secondary);
+}
+@media (max-width: 700px) {
+  .video-reviews .container { max-width: 390px; }
+  .vr-track { grid-auto-columns: 100%; }
+  .vr-head { margin-bottom: 18px; }
+  .vr-head h2 { font-size: clamp(18px, 5.6vw, 26px); }
+  .vr-nav { gap: 6px; }
+  .vr-nav button { width: 40px; height: 40px; }
+  .vr-card button::before, .vr-card button::after { bottom: 110px; }
+  .vr-card span { bottom: 82px; }
+}
