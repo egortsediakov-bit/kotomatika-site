@@ -26,6 +26,41 @@
 <link rel="stylesheet" href="/assets/video-reviews/reviews.css?v=3">
 <script defer src="/assets/video-reviews/reviews.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"Котоматика","url":"https://kotomatika.ru","logo":"https://kotomatika.ru/assets/kotomatika-cat.webp","description":"Онлайн-школа математики: индивидуальные занятия, подготовка к ОГЭ и ЕГЭ."}</script>
+<style>
+.home-max{position:relative;z-index:1;margin:0 auto 32px}
+.home-max-link{
+  display:flex;align-items:center;gap:clamp(20px,2.4vw,36px);
+  padding:clamp(28px,3vw,48px);border-radius:28px;color:#fff;
+  background:radial-gradient(ellipse at 100% 110%,#8542ed,transparent 58%),linear-gradient(112deg,#123aa6,#284ce0 55%,#4723b7);
+  box-shadow:0 12px 32px rgba(37,49,164,.14);text-decoration:none
+}
+.home-max-link:hover{color:#fff}
+.home-max-link:focus-visible{outline:4px solid var(--orange);outline-offset:5px}
+.home-max-icon{
+  display:grid;place-items:center;flex:none;width:104px;height:104px;border-radius:30%;
+  background:linear-gradient(140deg,#07cfff,#1665ff 45%,#9137fb 90%);
+  box-shadow:inset 0 1px 2px #ffffff80,0 8px 18px #13125740;transform:rotate(-8deg)
+}
+.home-max-title{margin:0;color:inherit;font:600 clamp(24px,2.25vw,36px)/1.22 'Unbounded',Arial,sans-serif;letter-spacing:-.03em}
+.home-max-action{
+  margin-left:auto;display:inline-flex;align-items:center;justify-content:center;gap:16px;
+  padding:16px 26px;background:white;color:#172465;border-radius:16px;
+  font:700 18px/1.3 'Onest',Arial,sans-serif
+}
+.home-max-link:hover .home-max-action{background:#edf4ff}
+@media(max-width:960px){
+  .home-max-link{display:grid;grid-template-columns:auto 1fr;gap:20px;padding:24px}
+  .home-max-action{grid-column:1/-1;width:100%}
+  .home-max-icon{width:72px;height:72px}
+  .home-max-icon svg{width:72%;height:auto}
+}
+@media(max-width:540px){
+  .home-max-link{padding:20px 16px;gap:18px 12px;border-radius:22px}
+  .home-max-icon{width:48px;height:48px}
+  .home-max-title{font-size:clamp(15px,4.7vw,23px)}
+  .home-max-action{font-size:16px;padding:14px}
+}
+</style>
 </head>
 <body class="home-conversion">
 
@@ -91,6 +126,14 @@
     </div>
   </div>
 </section>
+
+<aside class="container home-max" aria-label="Канал Котоматики в MAX">
+  <a class="home-max-link" href="https://max.ru/join/_8StzK_o7DrVvYjsc0W7Jma0GR9QTs-JkELNUEyuY1c" target="_blank" rel="noopener" data-metrika-goal="home_max_channel_click">
+    <span class="home-max-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="72" height="72" aria-hidden="true"><path fill="currentColor" d="M12 2.5c-5.3 0-9.5 4-9.5 9.1 0 2.2.8 4.2 2.1 5.8L4 21.3c-.1.4.3.8.7.6l3.6-1.4c1.1.4 2.4.7 3.7.7 5.3 0 9.5-4 9.5-9.1S17.3 2.5 12 2.5Zm0 4.2a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Z"/></svg></span>
+    <h2 class="home-max-title">Подписывайтесь на нас в&nbsp;MAX</h2>
+    <span class="home-max-action">Подписаться <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></span>
+  </a>
+</aside>
 
 <!-- promo:new-year:start -->
 <section class="section promo-ny promo-ny--teaser" id="new-year" aria-labelledby="ny-title"><div class="container"><div class="promo-card">
