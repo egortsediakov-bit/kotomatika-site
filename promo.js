@@ -59,7 +59,8 @@
     bar.innerHTML =
       '<div class="container promo-bar-in">' +
         '<a class="promo-bar-link" href="' + href + '" data-metrika-goal="promo_banner_click">' +
-          '<span><b>Новогодний подарок:</b> 4 занятия бесплатно. Взамен мы просим лишь видеоотзыв. ' +
+          '<span><b>Новогодний подарок:</b> бесплатная диагностика и 3 занятия в группе. Взамен мы просим лишь видеоотзыв. ' +
+          'Заявки до ' + humanDate(cfg.applyDeadline) + '. ' +
           'Осталось&nbsp;' + left + '&nbsp;из&nbsp;' + total + '&nbsp;' + plural(total, 'места', 'мест', 'мест') + '</span>' +
           '<span class="promo-bar-more">Подробнее<span aria-hidden="true"> →</span></span>' +
         '</a>' +

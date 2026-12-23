@@ -23,14 +23,14 @@ V_CSS = re.search(r'styles\.css\?v=([0-9a-z]+)', about).group(1)
 V_JS = re.search(r'script\.js\?v=([0-9a-z]+)', about).group(1)
 V_CONSENT = re.search(r'analytics-consent\.js\?v=([0-9a-z]+)', about).group(1)
 V_POPUP = re.search(r'promo-banner\.js\?v=([0-9a-z]+)', about).group(1)
-V_PROMO = '20261209d'
+V_PROMO = '20261223a'
 
 CAT = '/assets/promo-cat-ny.webp'  # кот в новогодней шапке
 
 STEPS = [
-    'Оставьте заявку до <span data-promo-deadline>25 декабря</span>.',
-    'Мы ответим в течение дня и подберём преподавателя под задачу.',
-    'В январе — 4 занятия по 60 минут онлайн.',
+    'Оставьте заявку до <span data-promo-deadline>15 января</span> включительно.',
+    'Мы ответим в течение дня и подберём группу под задачу ученика.',
+    'В январе пройдите диагностику и 3 занятия в группе. Каждая встреча длится 60 минут и проходит онлайн.',
     'После последнего урока — короткое видео о ваших впечатлениях.',
 ]
 FAQ = [
@@ -57,10 +57,10 @@ def teaser():
       <img class="promo-cat" src="{CAT}" alt="Кот Котоматики в новогодней шапке машет лапой" width="160" height="191" loading="lazy">
       <div class="promo-head-text">
         <h2 id="ny-title">Новогодний подарок от Котоматики</h2>
-        <p class="promo-offer"><b>4 занятия 1 на 1 бесплатно</b> — диагностика и 3 урока с преподавателем. Взамен мы просим лишь видеоотзыв. Заявки до <span data-promo-deadline>25 декабря</span>.</p>
+        <p class="promo-offer"><b>Диагностика и 3 занятия в группе бесплатно.</b> Взамен мы просим лишь видеоотзыв. Заявки до <span data-promo-deadline>15 января</span> включительно.</p>
       </div>
       <div class="promo-teaser-side">
-        <p class="promo-counter" aria-live="polite">Осталось <b data-promo-left>4</b> из <span data-promo-total>10</span> <span data-promo-places-word>мест</span></p>
+        <p class="promo-counter" aria-live="polite">Осталось <b data-promo-left>14</b> из <span data-promo-total>20</span> <span data-promo-places-word>мест</span></p>
         <a class="btn primary" href="/novyj-god/" data-metrika-goal="promo_home_more_click">Подробнее</a>
       </div>
     </div>
@@ -68,7 +68,7 @@ def teaser():
   <div class="promo-closed" hidden>
     <img class="promo-cat" src="{CAT}" alt="Кот Котоматики в новогодней шапке" width="160" height="191" loading="lazy">
     <div>
-      <h2>Места в новогодней акции закончились</h2>
+      <h2>Приём заявок на новогоднюю акцию завершён</h2>
       <p>Бесплатный первый урок по-прежнему доступен — запишитесь, и мы подберём преподавателя под задачу.</p>
       <a class="btn primary" href="#lead-form" data-metrika-goal="promo_closed_cta_click">Записаться на бесплатный урок</a>
     </div>
@@ -92,9 +92,9 @@ def block(on_page):
       <img class="promo-cat" src="{CAT}" alt="Кот Котоматики в новогодней шапке машет лапой" width="160" height="191" loading="lazy">
       <div class="promo-head-text">
         <{h} id="ny-title">Новогодний подарок от Котоматики</{h}>
-        <p class="promo-offer"><b>4 занятия 1 на 1 бесплатно</b> — диагностика и 3 урока с преподавателем. Взамен мы просим лишь видеоотзыв.</p>
+        <p class="promo-offer"><b>Диагностика и 3 занятия в группе бесплатно.</b> Взамен мы просим лишь видеоотзыв. Заявки до <span data-promo-deadline>15 января</span> включительно.</p>
       </div>
-      <p class="promo-counter" aria-live="polite">Осталось <b data-promo-left>4</b> из <span data-promo-total>10</span> <span data-promo-places-word>мест</span></p>
+      <p class="promo-counter" aria-live="polite">Осталось <b data-promo-left>14</b> из <span data-promo-total>20</span> <span data-promo-places-word>мест</span></p>
     </div>
     <div class="promo-grid">
       <div class="promo-info">
@@ -131,7 +131,7 @@ def block(on_page):
   <div class="promo-closed" hidden>
     <img class="promo-cat" src="{CAT}" alt="Кот Котоматики в новогодней шапке" width="160" height="191" loading="lazy">
     <div>
-      <{h}>Места в новогодней акции закончились</{h}>
+      <{h}>Приём заявок на новогоднюю акцию завершён</{h}>
       <p>Бесплатный первый урок по-прежнему доступен — запишитесь, и мы подберём преподавателя под задачу.</p>
       <a class="btn primary" href="{lead_href}" data-metrika-goal="promo_closed_cta_click">Записаться на бесплатный урок</a>
     </div>
@@ -178,16 +178,16 @@ def page(path, title, desc, body, robots='index,follow', with_form=False):
 
 
 TERMS = '''<!-- TODO(акция): текст условий проверить юристом. -->
-<section class="hero-small"><div class="container"><h1>Условия новогодней акции «4 занятия в подарок за видеоотзыв»</h1></div></section>
+<section class="hero-small"><div class="container"><h1>Условия новогодней акции «Диагностика и 3 занятия в группе за видеоотзыв»</h1></div></section>
 <section class="section"><div class="container promo-terms">
 <h2>Организатор</h2>
 <p>ИП Пазуратий Иван Сергеевич, ИНН 502753263447, ОГРНИП 325508100475372 (онлайн-школа математики «Котоматика»).</p>
 <h2>Сроки</h2>
-<p>Заявки принимаются до 25 декабря 2026 года включительно. Занятия проходят в январе 2027 года.</p>
+<p>Заявки принимаются до 15 января 2027 года включительно по московскому времени. Занятия проходят в январе 2027 года.</p>
 <h2>Количество мест</h2>
-<p>10 мест. Участники выбираются по заявкам с учётом задачи ученика и свободного времени преподавателей.</p>
+<p>20 мест. Участники выбираются по заявкам с учётом задачи ученика и свободного времени преподавателей.</p>
 <h2>Что получает участник</h2>
-<p>Диагностическое занятие и 3 индивидуальных занятия по 60 минут онлайн — бесплатно.</p>
+<p>Бесплатная диагностика и 3 занятия в группе. Все четыре встречи проходят онлайн и длятся по 60 минут.</p>
 <h2>Что мы просим</h2>
 <p>После последнего занятия записать видео на 30–60 секунд о впечатлениях. Принимается любой честный отзыв. Лицо в кадре не обязательно.</p>
 <h2>Публикация видео</h2>
@@ -217,8 +217,8 @@ def main():
     open(p, 'w', encoding='utf-8').write(s)
 
     # 2) Страница акции.
-    page('novyj-god/', 'Новогодняя акция: 4 занятия по математике в подарок — Котоматика',
-         '4 бесплатных индивидуальных занятия по математике онлайн за короткий видеоотзыв. 10 мест, заявки до 25 декабря.',
+    page('novyj-god/', 'Диагностика и 3 занятия в группе бесплатно — Котоматика',
+         'Бесплатная диагностика и 3 занятия в группе по математике онлайн за короткий видеоотзыв. 20 мест. Заявки до 15 января 2027 года включительно.',
          block(True), with_form=True)
 
     # 3) Условия.
